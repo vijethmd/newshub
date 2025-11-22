@@ -1,0 +1,47 @@
+<header class="header">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/" class="logo-link">
+                    <i class="fas fa-newspaper"></i>
+                    NewsHub
+                </a>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="/" class="nav-link <%= typeof category !== 'undefined' && category === 'general' ? 'active' : '' %>">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/category/business" class="nav-link <%= typeof category !== 'undefined' && category === 'business' ? 'active' : '' %>">
+                    <i class="fas fa-chart-line"></i> Business
+                </a>
+                <a href="/category/technology" class="nav-link <%= typeof category !== 'undefined' && category === 'technology' ? 'active' : '' %>">
+                    <i class="fas fa-laptop-code"></i> Technology
+                </a>
+                <a href="/category/sports" class="nav-link <%= typeof category !== 'undefined' && category === 'sports' ? 'active' : '' %>">
+                    <i class="fas fa-baseball-ball"></i> Sports
+                </a>
+                <a href="/category/entertainment" class="nav-link <%= typeof category !== 'undefined' && category === 'entertainment' ? 'active' : '' %>">
+                    <i class="fas fa-film"></i> Entertainment
+                </a>
+                <a href="/category/health" class="nav-link <%= typeof category !== 'undefined' && category === 'health' ? 'active' : '' %>">
+                    <i class="fas fa-heartbeat"></i> Health
+                </a>
+                <a href="/category/science" class="nav-link <%= typeof category !== 'undefined' && category === 'science' ? 'active' : '' %>">
+                    <i class="fas fa-flask"></i> Science
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <form action="/search" method="GET" class="search-form">
+                    <div class="search-box">
+                        <input type="text" name="q" placeholder="Search news..." class="search-input">
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>

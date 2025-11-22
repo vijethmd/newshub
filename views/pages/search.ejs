@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NewsHub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <i class="fas fa-newspaper logo-icon"></i>
+                    NewsHub
+                </a>
+                
+                <nav class="nav">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="/category/technology" class="nav-link">
+                        <i class="fas fa-laptop-code"></i>
+                        Technology
+                    </a>
+                    <a href="/category/sports" class="nav-link">
+                        <i class="fas fa-baseball-ball"></i>
+                        Sports
+                    </a>
+                    <a href="/category/business" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        Business
+                    </a>
+                    <a href="/category/entertainment" class="nav-link">
+                        <i class="fas fa-film"></i>
+                        Entertainment
+                    </a>
+                    <a href="/category/health" class="nav-link">
+                        <i class="fas fa-heartbeat"></i>
+                        Health
+                    </a>
+                </nav>
+
+                <form action="/search" method="GET" class="search-form">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="q" placeholder="Search news..." class="search-input" value="<%= searchQuery %>">
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Search Results</h1>
+                <p class="hero-subtitle">
+                    <% if (articles && articles.length > 0) { %>
+                        Found <%= resultsCount %> results for "<%= searchQuery %>"
+                    <% } else { %>
+                        No results found for "<%= searchQuery %>"
+                    <% } %>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="news-section">
+        <div class="container">
+            <div class="search-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 class="section-title" style="margin: 0;">Search Results</h2>
+                <div style="color: var(--gray); font-size: 1.1rem;">
+                    <strong><%= resultsCount %></strong> articles found for "<%= searchQuery %>"
+                </div>
+            </div>
+            
+            <div class="news-grid">
+                <% if (articles && articles.length > 0) { %>
+                    <% articles.forEach(function(article, index) { %>
+                        <article class="news-card">
+                            <div class="news-image-container">
+                                <% if (article.urlToImage) { %>
+                                    <img src="<%= article.urlToImage %>" alt="<%= article.title %>" class="news-image" onerror="this.style.display='none'">
+                                <% } else { %>
+                                    <div class="news-image" style="background: var(--gradient-primary); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-newspaper" style="font-size: 3rem; color: white;"></i>
+                                    </div>
+                                <% } %>
+                                <span class="news-category">Search Result</span>
+                            </div>
+                            
+                            <div class="news-content">
+                                <h3 class="news-title">
+                                    <a href="<%= article.url %>" target="_blank" rel="noopener">
+                                        <%= article.title %>
+                                    </a>
+                                </h3>
+                                
+                                <p class="news-description">
+                                    <%= article.description ? article.description.substring(0, 120) + '...' : 'Read the full story for more details.' %>
+                                </p>
+                                
+                                <div class="news-meta">
+                                    <span class="news-source">
+                                        <i class="fas fa-newspaper"></i>
+                                        <%= article.source.name %>
+                                    </span>
+                                    <span class="news-date">
+                                        <i class="fas fa-calendar"></i>
+                                        <%= new Date(article.publishedAt).toLocaleDateString('en-US', { 
+                                            year: 'numeric', 
+                                            month: 'short', 
+                                            day: 'numeric' 
+                                        }) %>
+                                    </span>
+                                </div>
+                                
+                                <a href="<%= article.url %>" target="_blank" rel="noopener" class="read-more">
+                                    Read Full Story
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </article>
+                    <% }); %>
+                <% } else { %>
+                    <div class="no-articles">
+                        <i class="fas fa-search"></i>
+                        <h3>No Results Found</h3>
+                        <p>We couldn't find any articles matching "<%= searchQuery %>". Try searching with different keywords.</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                            <a href="/" class="nav-link" style="display: inline-flex;">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Home
+                            </a>
+                            <button onclick="window.history.back()" class="nav-link" style="display: inline-flex; border: none; font-family: inherit; cursor: pointer;">
+                                <i class="fas fa-redo"></i>
+                                Try Again
+                            </button>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">NewsHub</div>
+                    <p class="footer-description">
+                        Your trusted source for the latest news and breaking stories from around the world. 
+                        Stay informed with our comprehensive coverage.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="/category/technology">Technology</a>
+                    <a href="/category/sports">Sports</a>
+                    <a href="/category/business">Business</a>
+                    <a href="/category/entertainment">Entertainment</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/privacy">Privacy Policy</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 NewsHub. All rights reserved. Powered by NewsAPI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.news-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Focus on search input
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.focus();
+                searchInput.select();
+            }
+        });
+    </script>
+</body>
+</html>

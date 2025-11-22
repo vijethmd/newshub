@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NewsHub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <i class="fas fa-newspaper logo-icon"></i>
+                    NewsHub
+                </a>
+                
+                <nav class="nav">
+                    <a href="/" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="/category/technology" class="nav-link">
+                        <i class="fas fa-laptop-code"></i>
+                        Technology
+                    </a>
+                    <a href="/category/sports" class="nav-link">
+                        <i class="fas fa-baseball-ball"></i>
+                        Sports
+                    </a>
+                    <a href="/category/business" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        Business
+                    </a>
+                    <a href="/about" class="nav-link active">
+                        <i class="fas fa-info-circle"></i>
+                        About
+                    </a>
+                    <a href="/contact" class="nav-link">
+                        <i class="fas fa-envelope"></i>
+                        Contact
+                    </a>
+                </nav>
+
+                <form action="/search" method="GET" class="search-form">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="q" placeholder="Search news..." class="search-input">
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">About NewsHub</h1>
+                <p class="hero-subtitle">Delivering trusted news from around the world to your screen</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="news-section">
+        <div class="container">
+            <div class="about-content" style="max-width: 1000px; margin: 0 auto;">
+                <!-- Mission Section -->
+                <div class="about-section" style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-lg); margin-bottom: 3rem;">
+                    <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+                        <h2 class="section-title">Our Mission</h2>
+                        <p style="font-size: 1.25rem; color: var(--gray); max-width: 600px; margin: 0 auto;">
+                            To provide accurate, timely, and comprehensive news coverage that empowers our readers to stay informed about the world.
+                        </p>
+                    </div>
+
+                    <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                        <div class="stat-card" style="text-align: center; padding: 2rem; background: var(--gradient-primary); border-radius: 15px; color: white;">
+                            <div class="stat-number" style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">1000+</div>
+                            <div class="stat-label" style="font-size: 1.1rem;">Daily Articles</div>
+                        </div>
+                        <div class="stat-card" style="text-align: center; padding: 2rem; background: var(--gradient-secondary); border-radius: 15px; color: white;">
+                            <div class="stat-number" style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">50+</div>
+                            <div class="stat-label" style="font-size: 1.1rem;">News Sources</div>
+                        </div>
+                        <div class="stat-card" style="text-align: center; padding: 2rem; background: var(--gradient-dark); border-radius: 15px; color: white;">
+                            <div class="stat-number" style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">24/7</div>
+                            <div class="stat-label" style="font-size: 1.1rem;">News Coverage</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Section -->
+                <div class="about-section" style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-lg); margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center;">
+                        Our Story
+                    </h2>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                        <div>
+                            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem;">
+                                Founded in 2024, NewsHub emerged from a simple belief: everyone deserves access to reliable, 
+                                up-to-date news from trusted sources around the world.
+                            </p>
+                            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem;">
+                                We leverage cutting-edge technology and partnerships with leading news providers to bring 
+                                you comprehensive coverage across all major categories including technology, sports, 
+                                business, entertainment, and health.
+                            </p>
+                            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--gray);">
+                                Our platform is built with user experience in mind, ensuring that you can easily find, 
+                                read, and share the news that matters most to you.
+                            </p>
+                        </div>
+                        <div style="background: var(--gradient-primary); padding: 2rem; border-radius: 15px; color: white; text-align: center;">
+                            <i class="fas fa-rocket" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Innovation Driven</h3>
+                            <p>Constantly evolving to deliver the best news experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Values Section -->
+                <div class="about-section" style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-lg);">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 3rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center;">
+                        Our Values
+                    </h2>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div class="value-card" style="text-align: center; padding: 2rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                                <i class="fas fa-shield-alt" style="font-size: 2rem; color: white;"></i>
+                            </div>
+                            <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">Trust & Accuracy</h3>
+                            <p style="color: var(--gray); line-height: 1.6;">
+                                We prioritize reliable sources and factual reporting to ensure you receive accurate information.
+                            </p>
+                        </div>
+                        
+                        <div class="value-card" style="text-align: center; padding: 2rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                                <i class="fas fa-bolt" style="font-size: 2rem; color: white;"></i>
+                            </div>
+                            <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">Speed & Efficiency</h3>
+                            <p style="color: var(--gray); line-height: 1.6;">
+                                Breaking news delivered in real-time so you're always ahead of the curve.
+                            </p>
+                        </div>
+                        
+                        <div class="value-card" style="text-align: center; padding: 2rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                                <i class="fas fa-users" style="font-size: 2rem; color: white;"></i>
+                            </div>
+                            <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">User First</h3>
+                            <p style="color: var(--gray); line-height: 1.6;">
+                                Everything we do is designed with our readers' needs and experience in mind.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">NewsHub</div>
+                    <p class="footer-description">
+                        Your trusted source for the latest news and breaking stories from around the world. 
+                        Stay informed with our comprehensive coverage.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/privacy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <a href="/category/technology">Technology</a>
+                    <a href="/category/sports">Sports</a>
+                    <a href="/category/business">Business</a>
+                    <a href="/category/entertainment">Entertainment</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 NewsHub. All rights reserved. Powered by NewsAPI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.stat-card, .value-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
